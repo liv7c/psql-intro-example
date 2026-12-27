@@ -9,7 +9,7 @@ INSERT INTO tags (name) VALUES
     ('essay'),
     ('feminism'),
     ('art history'),
-    ('psychology')
+    ('psychology'),
     ('poetry');
 
 INSERT INTO books (title, author, published_year, added_by)
