@@ -4,16 +4,11 @@ services:
     restart: always
     environment:
       POSTGRES_DB: bookshelf
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-      MIGRATOR_PASSWORD: ${MIGRATOR_PASSWORD:-migrator}
-      READER_PASSWORD: ${MIGRATOR_PASSWORD:-reader}
-      POSTGRES_INITDB_ARGS: --auth=scram-sha-256
-
+      POSTGRES_PASSWORD: example
     ports:
       - "127.0.0.1:${DB_PORT:-5432}:5432"
     volumes:
       - db_data:/var/lib/postgresql
-      - ./init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "bookshelf"]
       interval: 1s
@@ -23,8 +18,7 @@ services:
     image: ghcr.io/pressly/goose:v3.30.2
     environment:
       GOOSE_DRIVER: postgres
-      GOOSE_DBSTRING: host=db user=migrator dbname=bookshelf sslmode=disable
-      PGPASSWORD: ${MIGRATOR_PASSWORD:-migrator}
+      GOOSE_DBSTRING: host=db user=postgres password=example dbname=bookshelf sslmode=disable
       GOOSE_MIGRATION_DIR: /migrations
     volumes:
       - ./migrations:/migrations:ro

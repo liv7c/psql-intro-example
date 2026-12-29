@@ -27,7 +27,6 @@ CREATE TABLE book_tags(
   PRIMARY KEY (book_id, tag_id)
 );
 
-GRANT SELECT ON books, tags TO reader;
 
 -- +goose Down
 DROP TABLE IF EXISTS book_tags;

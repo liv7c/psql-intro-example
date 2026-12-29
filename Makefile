@@ -1,5 +1,5 @@
 DB_NAME ?= bookshelf
-DB_USER ?= reader
+DB_USER ?= postgres
 
 .PHONY: up down clean psql shell
 
