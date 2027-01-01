@@ -1,0 +1,1 @@
+CREATE ROLE demo_reader LOGIN PASSWORD 'example';
