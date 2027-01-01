@@ -1,8 +1,8 @@
 # Database example for an introduction to psql
 
-This repo contains a small PostgreSQL database that serves as an example for an introductory post on `psql` (PostgreSQL's terminal-based front end).
+This repo contains a small PostgreSQL database that serves as an example for an [introductory post on `psql`](https://oliviac.dev/blog/quick-introduction-to-psql/).
 
-It is a minimalist example that explores a few database topics (database users, foreign keys, permissions, views) and how to leverage `psql` when working with them.
+It is a minimalist example that explores a few database topics (database users, indexes, permissions) and how to leverage `psql` when working with them.
 
 ## Requirements
 
